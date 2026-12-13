@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A demo portal for reporting and tracking civic issues and public grievances.">
+  <title>CivicConnect | Public Grievance Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CivicConnect home"><span class="brand-mark">C</span><span>Civic<span class="brand-accent">Connect</span><small>PUBLIC GRIEVANCE PORTAL</small></span></a>
+    <nav><a href="#report">Report an issue</a><a href="#track">Track complaint</a><a href="#dashboard">Dashboard</a></nav>
+    <button class="outline-btn" id="adminModeBtn" type="button">Admin view</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="live-dot"></span> YOUR CITY. YOUR VOICE.</span>
+        <h1>Make your city<br><em>better, together.</em></h1>
+        <p>Report civic problems in your neighbourhood and follow their progress. Every report helps build a cleaner, safer and more responsive community.</p>
+        <a class="primary-btn" href="#report">Report a civic issue <span>→</span></a>
+        <div class="hero-note"><span>✓</span> Simple reporting &nbsp; <span>✓</span> Transparent tracking</div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-top"><span>COMMUNITY PULSE</span><span class="pulse-tag">DEMO PORTAL</span></div>
+        <div class="city-art" aria-hidden="true">
+          <div class="sun"></div><div class="building b1"></div><div class="building b2"></div><div class="building b3"></div><div class="building b4"></div>
+          <div class="road"><i></i><i></i><i></i></div><div class="tree t1"></div><div class="tree t2"></div>
+        </div>
+        <div class="panel-bottom"><div><strong id="heroTotal">0</strong><small>ISSUES REPORTED</small></div><div><strong id="heroResolved">0</strong><small>RESOLVED</small></div><div><strong id="heroPending">0</strong><small>IN PROGRESS</small></div></div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Complaint statistics">
+      <div><span class="stat-icon">▤</span><span><strong id="statTotal">0</strong><small>Total reports</small></span></div>
+      <div><span class="stat-icon">◷</span><span><strong id="statPending">0</strong><small>Pending review</small></span></div>
+      <div><span class="stat-icon">↗</span><span><strong id="statProgress">0</strong><small>In progress</small></span></div>
+      <div><span class="stat-icon">✓</span><span><strong id="statResolved">0</strong><small>Resolved</small></span></div>
+    </section>
+
+    <section class="content-grid">
+      <section class="form-card" id="report">
+        <div class="section-heading"><div><span class="eyebrow">TAKE ACTION</span><h2>Report a civic issue</h2><p>Share the details below. Fields marked * are required.</p></div><span class="step">01 / 02</span></div>
+        <form id="complaintForm">
+          <div class="field-row">
+            <label>Full name *<input name="name" required maxlength="70" placeholder="Enter your name"></label>
+            <label>Email address *<input name="email" type="email" required maxlength="120" placeholder="you@example.com"></label>
+          </div>
+          <div class="field-row">
+            <label>Issue category *<select name="category" required><option value="">Select a category</option><option>Road and potholes</option><option>Garbage and sanitation</option><option>Water supply</option><option>Street lighting</option><option>Drainage and sewage</option><option>Public safety</option><option>Other</option></select></label>
+            <label>Priority *<select name="priority" required><option value="">Select priority</option><option>Low</option><option>Medium</option><option>High</option></select></label>
+          </div>
+          <label>Issue location *<input name="location" required maxlength="160" placeholder="Street, area or landmark"></label>
+          <label>Description *<textarea name="description" required minlength="15" maxlength="1000" rows="4" placeholder="Describe the issue and how it affects your neighbourhood..."></textarea><small class="field-hint">Please provide at least 15 characters.</small></label>
+          <label class="upload-label">Photo evidence <span class="optional">OPTIONAL</span><input name="photo" type="file" accept="image/*"><small class="field-hint">Demo only: image files are not uploaded to a server.</small></label>
+          <button class="primary-btn submit-btn" type="submit">Submit complaint <span>→</span></button>
+          <p class="privacy-note">Demo project: details are stored only in this browser using local storage.</p>
+        </form>
+        <div class="success-box" id="successBox" hidden role="status"></div>
+      </section>
+
+      <aside class="side-column">
+        <section class="info-card" id="track">
+          <span class="eyebrow">STAY INFORMED</span><h2>Track your report</h2><p>Enter your complaint reference number to check its latest status.</p>
+          <form id="trackForm"><label class="sr-only" for="trackingId">Complaint reference number</label><input id="trackingId" placeholder="e.g. CIV-123456" required><button class="dark-btn" type="submit">Track status →</button></form>
+          <div id="trackingResult" class="tracking-result" aria-live="polite"></div>
+        </section>
+        <section class="info-card help-card"><span class="eyebrow">HOW IT WORKS</span><h2>From report to resolution</h2>
+          <ol class="steps"><li><span>1</span><div><strong>Report</strong><small>Submit the issue with its location and details.</small></div></li><li><span>2</span><div><strong>Review</strong><small>The concerned team reviews the complaint.</small></div></li><li><span>3</span><div><strong>Resolve</strong><small>Progress is updated until the issue is resolved.</small></div></li></ol>
+        </section>
+      </aside>
+    </section>
+
+    <section class="dashboard" id="dashboard">
+      <div class="section-heading"><div><span class="eyebrow">TRANSPARENCY</span><h2>Recent civic reports</h2><p>Browse reports submitted in this demo portal.</p></div><span class="demo-label">LOCAL DEMO DATA</span></div>
+      <div class="toolbar"><input id="searchReports" placeholder="Search by reference, category or location..." aria-label="Search reports"><select id="statusFilter" aria-label="Filter by status"><option value="All">All statuses</option><option>Pending</option><option>In Progress</option><option>Resolved</option></select></div>
+      <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Issue</th><th>Location</th><th>Priority</th><th>Status</th><th>Date</th></tr></thead><tbody id="reportsBody"><tr><td colspan="6" class="empty">No reports yet. Be the first to report an issue.</td></tr></tbody></table></div>
+      <p class="admin-hint" id="adminHint">Admin view is a demonstration control and is not protected by authentication.</p>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">C</span><span>Civic<span class="brand-accent">Connect</span><small>PUBLIC GRIEVANCE PORTAL</small></span></a><p>Student project demonstration · Project Management with Git</p><p>© 2026 CivicConnect Demo</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
