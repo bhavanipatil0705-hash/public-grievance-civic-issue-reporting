@@ -26,6 +26,13 @@ No build step or package installation is required.
 - `index.html` — page structure and complaint form.
 - `styles.css` — visual styling and responsive layout.
 - `script.js` — complaint submission, browser storage, tracking, filtering and demo status updates.
+- ## 🌐 Live Website
+
+**CivicConnect:** https://civicconnect-a9s9.onrender.com
+
+Click the link above to visit the deployed Public Grievance and Civic Issue Reporting System.
+
+---
 
 ## Important limitations
 
